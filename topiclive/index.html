@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TopicLive — join the conversation</title>
+<meta name="description" content="TopicLive — live topic rooms. Create a topic, people join and chat live. No signup needed.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <button id="backBtn" class="icon-btn hidden" aria-label="Back">←</button>
+    <div class="logo"><span class="logo-bubble">💬</span> TopicLive</div>
+    <span id="demoBadge" class="demo-badge hidden">DEMO</span>
+    <button id="nickBtn" class="nick-btn" title="Your nickname"></button>
+  </header>
+
+  <!-- HOME -->
+  <main id="homeView">
+    <div class="search-row">
+      <input id="searchInput" type="search" placeholder="Search live topics…" autocomplete="off">
+      <button id="createBtn" class="primary-btn">+ Create topic</button>
+    </div>
+    <div id="categoryChips" class="chips"></div>
+    <div id="topicList" class="topic-list"></div>
+    <p id="emptyHome" class="empty hidden">No live topics right now. Create the first one.</p>
+  </main>
+
+  <!-- ROOM -->
+  <main id="roomView" class="hidden">
+    <div class="room-head">
+      <h1 id="roomTitle"></h1>
+      <div class="room-meta">
+        <span class="live-dot"></span><span id="roomCount">0 live</span>
+        <span class="sep">·</span><span id="roomTimer"></span>
+        <span class="sep">·</span><span id="roomCreator"></span>
+        <button id="shareBtn" class="mini-btn">Share</button>
+      </div>
+      <div class="life-bar"><div id="lifeFill"></div></div>
+    </div>
+    <div id="chatBox" class="chat-box"></div>
+    <div id="typingLine" class="typing hidden"></div>
+    <div id="endedBar" class="ended hidden">This topic has ended. <button id="endedHome" class="mini-btn">See live topics</button></div>
+    <div id="replyBar" class="reply-bar hidden">
+      <div class="reply-quote" id="replyQuote"></div>
+      <button id="replyCancel" class="icon-btn" aria-label="Cancel reply">✕</button>
+    </div>
+    <div id="composer" class="composer">
+      <button id="picBtn" class="round-btn" title="Send picture">🖼️</button>
+      <button id="gifBtn" class="round-btn gif-label" title="Send GIF">GIF</button>
+      <input id="msgInput" type="text" placeholder="Write your suggestion…" maxlength="500" autocomplete="off">
+      <button id="sendBtn" class="send-btn">Send</button>
+      <input id="fileInput" type="file" accept="image/*" class="hidden">
+    </div>
+    <div id="gifPicker" class="gif-picker hidden"></div>
+  </main>
+</div>
+
+<!-- Nickname modal -->
+<div id="nickModal" class="modal hidden">
+  <div class="modal-card">
+    <h2>Join instantly</h2>
+    <p>No signup. Just pick a nickname and start talking.</p>
+    <input id="nickInput" type="text" placeholder="Your nickname" maxlength="24" autocomplete="off">
+    <button id="nickSave" class="primary-btn wide">Join live</button>
+  </div>
+</div>
+
+<!-- Create topic modal -->
+<div id="createModal" class="modal hidden">
+  <div class="modal-card">
+    <h2>Create a live topic</h2>
+    <p>Topics live for a limited time. If lots of people join, time extends. Quiet topics end.</p>
+    <input id="topicTitleInput" type="text" placeholder="e.g. Should creators get paid per view?" maxlength="120" autocomplete="off">
+    <select id="topicCategoryInput"></select>
+    <button id="topicCreateSave" class="primary-btn wide">Start topic</button>
+    <button id="createCancel" class="ghost-btn wide">Cancel</button>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
