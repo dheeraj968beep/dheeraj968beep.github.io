@@ -44,7 +44,14 @@ function lifePct(t){
 /* ---------- nickname (guest, no signup) ---------- */
 function requireNickname(cb){
   if(state.nickname){ cb && cb(); return; }
+  const previousNickname = localStorage.getItem("lt_nickname") || "";
   $("nickModal").classList.remove("hidden");
+  const closeWithoutJoining = () => {
+    state.nickname = previousNickname;
+    $("nickModal").classList.add("hidden"); renderNick();
+  };
+  $("nickBack").onclick = closeWithoutJoining;
+  $("nickModal").onclick = e => { if(e.target === $("nickModal")) closeWithoutJoining(); };
   $("nickSave").onclick = () => {
     const v = $("nickInput").value.trim().slice(0,24);
     if(!v){ toast("Pick a nickname first"); return; }
