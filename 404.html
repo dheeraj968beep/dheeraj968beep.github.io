@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slay &amp; Scroll</title>
+<meta property="og:title" content="Slay &amp; Scroll">
+<meta property="og:description" content="Open this in the Slay &amp; Scroll app.">
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;background:#000;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;text-align:center}
+.card{padding:32px 24px}
+.logo{font-size:40px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#1d9bf0}
+p{color:#a3a3a3;margin:12px 0 28px}
+a.btn{display:block;background:#1d9bf0;color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:999px;margin:10px auto;max-width:280px}
+a.ghost{background:#262626}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="logo">Slay <span>&amp;</span> Scroll</div>
+<p id="msg">Opening in the app…</p>
+<a class="btn" id="open" href="#">Open in app</a>
+<a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.slayandscroll.app">Get it on Google Play</a>
+</div>
+<script>
+// Share-link landing: /post/:id, /clip/:id, /u/:username
+// App installed + verified app link: Android opens the app before
+// this page. Otherwise try the custom scheme / intent, then Play.
+(function () {
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.slayandscroll.app';
+  var path = location.pathname.replace(/^\/+/, '');
+  var m = path.match(/^(post|clip)\/(\d+)\/?$/) || path.match(/^u\/([A-Za-z0-9_.]+)\/?$/);
+  if (!m) { document.getElementById('msg').textContent = 'Page not found.'; return; }
+  var deep = m[1] === 'u' || path.indexOf('u/') === 0
+    ? 'slayandscroll://u/' + m[m.length - 1]
+    : 'slayandscroll://' + m[1] + '/' + m[2];
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  var intent = 'intent://' + path + '#Intent;scheme=slayandscroll;package=com.slayandscroll.app;S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end';
+  var target = isAndroid ? intent : deep;
+  document.getElementById('open').href = target;
+  var t = setTimeout(function () { location.href = PLAY; }, 1600);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) clearTimeout(t);
+  });
+  location.href = target;
+})();
+</script>
+</body>
+</html>
